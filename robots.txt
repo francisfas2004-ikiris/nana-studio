@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://francisfas2004-ikiris.github.io/nana-studio/sitemap.xml
