@@ -1,0 +1,13 @@
+Replace all placeholder graphics, icons, and dummy portfolio cards in my Nana Studio website with real image showcases and authentic project descriptions:
+
+1. PC Fix & Support Showcase:
+   - Display my real image "pc-fix.jpg" inside a crisp, framed showcase card with a caption: "Real Diagnostics, Speed Optimization & System Setup".
+   - Replace generic text with real, practical PC services I perform: Windows OS installation & repair, slow PC speed/startup tuning, virus & malware removal, software/driver troubleshooting, and hardware upgrades.
+
+2. Web Development Showcase:
+   - Display real website preview cards using my screenshots ("web1.jpg", "web2.jpg") with clean browser-window frames, real project titles, and a "View / Request Similar Site" button.
+
+3. Graphic Design Portfolio Gallery:
+   - Replace placeholder boxes with a real visual gallery displaying my actual work ("design1.jpg", "design2.jpg", "design3.jpg") with full-size click-to-zoom preview and real category labels (Logo Design, Promotional Flyer, Portrait Retouching).
+
+Ensure every <img> tag uses clean responsive styling (width: 100%, height: 240px, object-fit: cover, border-radius: 12px) so my real photos look sharp and never stretched.
