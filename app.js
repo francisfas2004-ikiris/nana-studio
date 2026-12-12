@@ -147,7 +147,15 @@ lightbox.addEventListener("click", (event) => {
 
 const form = document.querySelector("#inquiry-form");
 const formSuccess = document.querySelector("#form-success");
-form.addEventListener("submit", (event) => {
+const submitButton = form.querySelector(".submit-button");
+const submitLabel = document.querySelector("#submit-label");
+const resultTitle = document.querySelector("#result-title");
+const resultMessage = document.querySelector("#result-message");
+const resultIcon = document.querySelector("#result-icon");
+const whatsappLink = document.querySelector("#success-whatsapp");
+const emailLink = document.querySelector("#success-email");
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
 
@@ -161,9 +169,66 @@ form.addEventListener("submit", (event) => {
     `Details: ${data.get("details")}`,
   ].join("\n");
   const encodedMessage = encodeURIComponent(message);
-  document.querySelector("#success-whatsapp").href = `https://wa.me/233549530166?text=${encodedMessage}`;
-  document.querySelector("#success-email").href = `mailto:francisfas2004@gmail.com?subject=${encodeURIComponent("New project inquiry")}&body=${encodedMessage}`;
-  formSuccess.hidden = false;
+  whatsappLink.href = `https://wa.me/233549530166?text=${encodedMessage}`;
+  emailLink.href = `mailto:francisfas2004@gmail.com?subject=${encodeURIComponent("New project inquiry")}&body=${encodedMessage}`;
+
+  submitButton.disabled = true;
+  submitButton.setAttribute("aria-busy", "true");
+  submitLabel.textContent = "Sending...";
+  formSuccess.hidden = true;
+
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/francisfas2004@gmail.com", {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: data.get("name"),
+        contact: data.get("contact"),
+        service: data.get("service"),
+        urgency: data.get("urgency"),
+        details: data.get("details"),
+        _subject: `New ${data.get("service")} inquiry from ${data.get("name")}`,
+        _template: "table",
+        _honey: data.get("_honey"),
+      }),
+      signal: controller.signal,
+    });
+    const result = await response.json();
+    const accepted = result.success === true || result.success === "true";
+    if (!response.ok || !accepted) throw new Error("The email service did not accept the inquiry.");
+
+    const serviceMessage = typeof result.message === "string" ? result.message : "";
+    const needsActivation = /activat|verify|confirm/i.test(serviceMessage);
+    formSuccess.classList.toggle("is-error", false);
+    formSuccess.classList.toggle("is-pending", needsActivation);
+    if (needsActivation) {
+      resultTitle.textContent = "One-time email confirmation needed.";
+      resultMessage.textContent = "FormSubmit sent an activation link to your inbox. Check Spam too, then confirm it before inquiry emails can be delivered. You can send this brief via WhatsApp now.";
+      resultIcon.textContent = "!";
+    } else {
+      resultTitle.textContent = "Your inquiry was emailed.";
+      resultMessage.textContent = "FormSubmit accepted your inquiry for delivery to Nana Studio. You can also send a WhatsApp copy.";
+      resultIcon.textContent = "✓";
+    }
+    formSuccess.hidden = false;
+  } catch {
+    formSuccess.classList.toggle("is-error", true);
+    formSuccess.classList.toggle("is-pending", false);
+    resultTitle.textContent = "We couldn’t send your inquiry.";
+    resultMessage.textContent = "It has not been marked as sent. Please try again or send it directly via WhatsApp or your email app.";
+    resultIcon.textContent = "!";
+    formSuccess.hidden = false;
+  } finally {
+    window.clearTimeout(timeoutId);
+    submitButton.disabled = false;
+    submitButton.removeAttribute("aria-busy");
+    submitLabel.textContent = "Send my brief";
+  }
 });
 
 formSuccess.querySelector(".success-close").addEventListener("click", () => {

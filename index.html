@@ -191,6 +191,7 @@
                 <span class="card-index">01 — 02</span>
               </div>
               <form id="inquiry-form">
+                <input class="form-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <div class="form-row">
                   <label>Your name<input name="name" autocomplete="name" placeholder="e.g. Ama Mensah" required /></label>
                   <label>How can I reach you?<input name="contact" autocomplete="email" placeholder="Phone or email" required /></label>
@@ -218,13 +219,13 @@
                   <textarea name="details" rows="4" placeholder="A few details about your project or issue..." required></textarea>
                 </label>
                 <div class="form-bottom">
-                  <p><span aria-hidden="true">↳</span> Your details stay between us.</p>
-                  <button class="button button-primary submit-button" type="submit">Send my brief <span aria-hidden="true">↗</span></button>
+                  <p><span aria-hidden="true">↳</span> Sent to Nana Studio via FormSubmit. Avoid sensitive details.</p>
+                  <button class="button button-primary submit-button" type="submit"><span id="submit-label">Send my brief</span><span aria-hidden="true">↗</span></button>
                 </div>
                 <div class="form-success" id="form-success" role="status" aria-live="polite" hidden>
-                  <span class="success-check">✓</span>
-                  <div><strong>Your brief is ready.</strong><p>Choose WhatsApp to send it directly, or email to open your mail app.</p>
-                    <div class="success-actions"><a class="button button-primary" id="success-whatsapp" href="#" target="_blank" rel="noopener">Send via WhatsApp ↗</a><a class="text-link" id="success-email" href="#">Send via email ↗</a></div>
+                  <span class="success-check" id="result-icon" aria-hidden="true">✓</span>
+                  <div><strong id="result-title">Inquiry sent.</strong><p id="result-message"></p>
+                    <div class="success-actions"><a class="button button-primary" id="success-whatsapp" href="#" target="_blank" rel="noopener">Send a WhatsApp copy ↗</a><a class="text-link" id="success-email" href="#">Open email draft ↗</a></div>
                   </div>
                   <button class="success-close" type="button" aria-label="Close confirmation">×</button>
                 </div>
