@@ -57,22 +57,22 @@ const serviceContent = {
       <div class="design-intro">
         <span class="service-kicker">03 / GRAPHIC DESIGN &amp; BRANDING</span>
         <h3>Make your first<br />impression count.</h3>
-        <p>Distinctive visuals with a little extra thought behind them — made to feel like you.</p>
+        <p>Selected promotional designs, created with a little extra thought and made to stand out.</p>
         <div class="gallery-filters" role="group" aria-label="Filter design examples">
           <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All work</button>
-          <button class="filter-button" type="button" data-filter="logos" aria-pressed="false">Logos</button>
-          <button class="filter-button" type="button" data-filter="flyers" aria-pressed="false">Flyers</button>
-          <button class="filter-button" type="button" data-filter="retouching" aria-pressed="false">Retouch</button>
+          <button class="filter-button" type="button" data-filter="promotional" aria-pressed="false">Promotional designs</button>
         </div>
         <button class="button button-primary design-cta" type="button" data-select="Graphic Design">Request a design <span>↗</span></button>
       </div>
-      <div class="gallery-grid">
-        <button class="gallery-item gallery-logo" type="button" data-category="logos" data-title="Aurelia — brand mark" aria-label="Preview Aurelia brand mark, Logos"><span class="gallery-mark">A</span><span class="gallery-label">AURELIA · BRAND MARK</span></button>
-        <button class="gallery-item gallery-flyer" type="button" data-category="flyers" data-title="Afterglow — event flyer" aria-label="Preview Afterglow event flyer, Flyers"><span class="gallery-mark">AFTER<br />GLOW</span><span class="gallery-label">AFTERGLOW · EVENT FLYER</span></button>
-        <button class="gallery-item gallery-retouch" type="button" data-category="retouching" data-title="Golden hour — portrait retouch" aria-label="Preview Golden hour portrait retouch, Retouching"><span class="gallery-mark">◉</span><span class="gallery-label">GOLDEN HOUR · RETOUCH</span></button>
-        <button class="gallery-item gallery-type" type="button" data-category="logos" data-title="Sunday Goods — custom lettering" aria-label="Preview Sunday Goods custom lettering, Logos"><span class="gallery-mark">Sunday<br />Goods</span><span class="gallery-label">SUNDAY GOODS · LETTERING</span></button>
-        <button class="gallery-item gallery-flyer" type="button" data-category="flyers" data-title="Bloom — seasonal campaign" aria-label="Preview Bloom seasonal campaign, Flyers"><span class="gallery-mark">bloom.</span><span class="gallery-label">BLOOM · CAMPAIGN</span></button>
-        <button class="gallery-item gallery-retouch" type="button" data-category="retouching" data-title="Soft focus — editorial portrait" aria-label="Preview Soft focus editorial portrait, Retouching"><span class="gallery-mark">✳</span><span class="gallery-label">SOFT FOCUS · EDITORIAL</span></button>
+      <div class="gallery-grid" aria-label="Selected promotional design examples">
+        <button class="gallery-item gallery-real" type="button" data-category="promotional" data-title="Briee’s Aesthetics — fashion promotion" aria-label="Preview Briee’s Aesthetics fashion promotional design">
+          <img class="gallery-photo" src="assets/briees-aesthetics-promo.jpeg" alt="Briee’s Aesthetics fashion promotion with pink and white luxury styling" loading="lazy" />
+          <span class="gallery-label">BRIEE’S AESTHETICS · FASHION PROMO</span>
+        </button>
+        <button class="gallery-item gallery-real" type="button" data-category="promotional" data-title="Rotimage Graphics — gaming promotion" aria-label="Preview Rotimage Graphics gaming promotional design">
+          <img class="gallery-photo" src="assets/rotimage-game-promo.jpg" alt="Rotimage Graphics gaming promotion featuring a console controller and colorful shapes" loading="lazy" />
+          <span class="gallery-label">ROTIMAGE GRAPHICS · GAMING PROMO</span>
+        </button>
       </div>
     </div>`,
 };
@@ -131,11 +131,12 @@ servicePanel.addEventListener("click", (event) => {
 const lightbox = document.querySelector("#lightbox");
 const lightboxArt = lightbox.querySelector(".lightbox-art");
 function openLightbox(item) {
-  const mark = item.querySelector(".gallery-mark").cloneNode(true);
-  lightboxArt.className = `lightbox-art ${[...item.classList].filter((name) => name.startsWith("gallery-")).join(" ")}`;
-  lightboxArt.replaceChildren(mark);
+  const image = item.querySelector(".gallery-photo").cloneNode();
+  image.removeAttribute("loading");
+  lightboxArt.className = "lightbox-art";
+  lightboxArt.replaceChildren(image);
   lightbox.querySelector(".lightbox-title").textContent = item.dataset.title;
-  lightbox.querySelector(".lightbox-category").textContent = item.dataset.category;
+  lightbox.querySelector(".lightbox-category").textContent = "Promotional design";
   lightbox.showModal();
 }
 
